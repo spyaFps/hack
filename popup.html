@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rec Friend Menu</title>
+  <style>
+    :root {
+      --primary: #f1c40f;
+      --primary-hover: #f39c12;
+      --bg-dark: rgba(20, 20, 20, 0.4);
+      --bg-lighter: rgba(40, 40, 40, 0.5);
+      --text: #ffffff;
+      --text-dim: #cccccc;
+      --border: rgba(241, 196, 15, 0.4);
+      --accent: #f1c40f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 15px;
+      width: 450px;
+      height: 530px;
+      margin: 0;
+      background-color: transparent;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: var(--text);
+      overflow-x: hidden;
+      overflow-y: auto;
+      transition: background 0.3s ease;
+    }
+
+    .container {
+      background: var(--bg-dark);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-weight: 600;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 18px;
+      text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+    }
+
+    /* Tab Navigation */
+    .tab-nav {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 10px;
+      background: var(--bg-lighter);
+      border: 1px solid #444;
+      border-radius: 6px 6px 0 0;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: rgba(241, 196, 15, 0.2);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #000;
+      border-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary);
+      text-shadow: 0 0 10px rgba(241, 196, 15, 0.3);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: var(--primary);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      background-color: var(--bg-lighter);
+      border: 1px solid #444;
+      border-radius: 6px;
+      color: var(--text);
+      box-sizing: border-box;
+      transition: all 0.2s;
+      font-size: 13px;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 8px rgba(241, 196, 15, 0.3);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      padding: 8px;
+      background-color: var(--bg-lighter);
+      border: 1px solid #444;
+      border-radius: 6px;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 11px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    button:hover {
+      background-color: var(--primary);
+      color: #000;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(241, 196, 15, 0.3);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.primary {
+      background-color: var(--primary);
+      color: #000;
+      border: none;
+      font-weight: bold;
+      grid-column: span 3;
+      padding: 10px;
+    }
+
+    button.primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      resize: none;
+      padding: 8px;
+      background-color: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: #00ff00;
+      box-sizing: border-box;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 10px;
+      margin-top: 10px;
+      border-left: 3px solid var(--primary);
+      backdrop-filter: blur(5px);
+    }
+
+    .settings-panel {
+      border-top: 1px solid #333;
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+
+    .settings-title {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .settings-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #333;
+    }
+
+    /* Background Presets */
+    .bg-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .bg-preset {
+      width: 100%;
+      aspect-ratio: 16/10;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      background-size: cover;
+      background-position: center;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-preset:hover {
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .bg-preset.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+    }
+
+    .bg-preset-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.8);
+      font-size: 9px;
+      padding: 4px;
+      text-align: center;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    /* Video Background Support */
+    #bgVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+
+<body id="mainBody">
+  <video id="bgVideo" autoplay muted loop style="display: none;"></video>
+
+  <div class="container">
+    <h2>Rec Friend Bot V67</h2>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-value" id="friendsAdded">0</div>
+        <div class="stat-label">Friends Added</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="requestsSent">0</div>
+        <div class="stat-label">Requests Sent</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="pendingCount">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="main">🎮 Main</button>
+      <button class="tab-btn" data-tab="presets">⚡ Presets</button>
+      <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+      <button class="tab-btn" data-tab="themes">🎨 Themes</button>
+    </div>
+
+    <!-- Main Tab -->
+    <div class="tab-content active" id="tab-main">
+      <div class="input-group">
+        <label for="token">Bearer Token</label>
+        <input type="text" id="token" placeholder="Auto-fetching..." />
+      </div>
+
+      <div class="row">
+        <div class="input-group" style="flex: 2;">
+          <label for="roomIds">Room IDs</label>
+          <input type="text" id="roomIds" placeholder="e.g. 170126, 170147" />
+        </div>
+        <div class="input-group" style="flex: 1;">
+          <label for="count">Count</label>
+          <input type="number" id="count" placeholder="50" />
+        </div>
+      </div>
+
+      <div class="button-grid">
+        <button id="start" class="primary">START SCRIPT</button>
+        <button id="toggleLoop">LOOP OFF</button>
+        <button id="stopAfterRoom">STOP ADD</button>
+        <button id="cleanRequests">CLEAN</button>
+      </div>
+
+      <textarea id="log" readonly placeholder="Awaiting orders..."></textarea>
+    </div>
+
+    <!-- Presets Tab -->
+    <div class="tab-content" id="tab-presets">
+      <div class="settings-title">Quick Presets</div>
+      <div class="button-grid">
+        <button id="presetToby">🎯 Yondr</button>
+        <button id="presetHot">🔥 hot</button>
+        <button id="presetZurq">⭐ Zebo</button>
+      </div>
+      <p style="font-size: 11px; color: var(--text-dim); margin-top: 15px;">
+        Click a preset to automatically fill in room IDs and count for popular configurations.
+      </p>
+      <div style="margin-top: 15px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+        <div style="font-size: 12px; color: var(--primary); margin-bottom: 5px;">Preset Details:</div>
+        <div style="font-size: 10px; color: var(--text-dim);">
+          <strong>Yondr:</strong> 2 rooms, 50 images<br>
+          <strong>hot:</strong> 6 hot rooms, 45 images<br>
+          <strong>Zebo:</strong> 6 room, 45 images
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div class="tab-content" id="tab-settings">
+      <div class="settings-title">Speed Settings</div>
+      <div class="input-group">
+        <label for="speedSet">Request Delay (ms)</label>
+        <input type="number" id="speedSet" placeholder="600" value="600" />
+      </div>
+
+      <div class="settings-title">Custom Background</div>
+      <div class="input-group">
+        <label for="bgImage">Background URL (Image or Video)</label>
+        <input type="text" id="bgImage" placeholder="Paste image/video URL..." />
+      </div>
+    </div>
+
+    <!-- Themes Tab -->
+    <div class="tab-content" id="tab-themes">
+      <div class="settings-title">Parker's Background Presets</div>
+      <div class="bg-presets" id="bgPresets">
+        <!-- Presets will be loaded by JavaScript -->
+      </div>
+      <p style="font-size: 10px; color: var(--text-dim); margin-top: 10px; text-align: center;">
+        Click a preset to apply the background
+      </p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
